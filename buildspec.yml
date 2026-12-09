@@ -1,0 +1,13 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+  build:
+    commands:
+      - aws cloudformation package --template-file "Search Function/search-function.yaml" --s3-bucket artifacts-bucket-gl-tsk --s3-prefix search-function --output-template-file search-function-packaged.yaml --region us-east-2
+      - aws s3 cp search-function-packaged.yaml s3://artifacts-bucket-gl-tsk/search-function-packaged.yaml --region us-east-2
+
+artifacts:
+  files:
+    - search-function-packaged.yaml
